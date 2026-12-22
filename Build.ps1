@@ -12,13 +12,12 @@ try {
     $stage="build/package-$([guid]::NewGuid().ToString('N'))"
     $dest="$stage/mods/$name"
     New-Item -ItemType Directory $dest | Out-Null
-    Copy-Item "bin/$name/FABsAccessibleStep.dll","bin/$name/manifest.json",LICENSE,ModMenuBE-MIT.txt,Template-CC0.txt -Destination $dest
-    Copy-Item Install.ps1,Install.cmd,Rollback.cmd,README.md,TESTS.md -Destination $stage
+    Copy-Item "bin/$name/FABsAccessibleStep.dll","bin/$name/manifest.json",icon.png,LICENSE,ModMenuBE-MIT.txt,Template-CC0.txt -Destination $dest
+    Copy-Item Install.ps1,Install.cmd,Rollback.cmd,README.md,TESTS.md,CHANGELOG.md,icon.png -Destination $stage
     Get-ChildItem -LiteralPath $dest -File | ForEach-Object {
         "$((Get-FileHash -LiteralPath $_.FullName).Hash)  mods\$name\$($_.Name)"
     } | Set-Content "$stage/Checksums.txt" -Encoding ascii
-    $zip="$name 0.1.1-beta.1.zip"
+    $zip="AccessibleStep-client-windows-x64.zip"
     Compress-Archive -Path "$stage/*" -DestinationPath $zip -Force
     Get-FileHash $zip | Format-List
 } finally {Pop-Location}
-

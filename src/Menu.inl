@@ -87,10 +87,10 @@ void Client::bindMenu() {
     static constexpr char const* camera[] =
         {"Camera smoothing (ms)", "Fluidità della visuale (ms)", "Сглаживание камеры (мс)", "镜头平滑（毫秒）"};
     static constexpr char const* hint[] = {
-        "Try 150 for a gentler rise. Zero uses Bedrock’s camera.",
-        "Prova 150 per una salita graduale. Zero mantiene la visuale originale.",
-        "150 смягчает подъём. Ноль возвращает обычную камеру.",
-        "建议设为 150，设为 0 恢复原版镜头。"
+        "Higher values soften the rise. Set to 0 for the original camera.",
+        "Prova 300 per una salita graduale. Zero mantiene la visuale originale.",
+        "300 смягчает подъём. Ноль возвращает обычную камеру.",
+        "建议设为 300，设为 0 恢复原版镜头。"
     };
     menu->addInt(
         name,

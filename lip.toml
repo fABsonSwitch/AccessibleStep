@@ -1,11 +1,12 @@
 format = 4
 id = "github.com/fABsonSwitch/AccessibleStep"
-version = "0.1.1-beta.1"
+version = "0.2.0"
 
 [info]
 name = "fABs Accessible Step"
-description = "Walk up full blocks without jumping. Set separate heights for walking, sprinting and sneaking in ModMenuBE."
+description = "Walk up full blocks without jumping. Smooth the camera rise and adjust walking, sneaking and sprinting heights in ModMenuBE."
 tags = ["utility"]
+logo = "https://raw.githubusercontent.com/fABsonSwitch/AccessibleStep/main/icon.png"
 
 [[variants.""]]
 side = "client"

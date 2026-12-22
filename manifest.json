@@ -1,13 +1,18 @@
 {
   "name": "fABs Accessible Step",
   "entry": "${modFile}",
-  "version": "0.1.1-beta.1",
+  "version": "0.2.0",
   "type": "native",
   "platform": "client",
-  "description": "Walk up blocks without jumping. Adjust your stride for walking, sneaking and sprinting.",
+  "description": "Walk up full blocks without jumping. Adjust camera smoothing and step heights in ModMenuBE.",
   "modmenu": {
     "name": "fABs Accessible Step",
-    "license": "MPL-2.0"
-  }
+    "license": "MPL-2.0",
+    "icon": "icon.png",
+    "links": {
+      "issues": "https://github.com/fABsonSwitch/AccessibleStep/issues",
+      "source": "https://github.com/fABsonSwitch/AccessibleStep"
+    }
+  },
+  "author": "fABsonSwitch"
 }
-

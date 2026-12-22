@@ -29,7 +29,7 @@ struct Profile {
 };
 
 struct Settings {
-    int                            cameraMs = 150;
+    int                            cameraMs = 300;
     Profile                        defaults;
     std::map<std::string, Profile> worlds;
     int                            language = 0;
