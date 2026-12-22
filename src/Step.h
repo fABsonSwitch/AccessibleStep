@@ -29,6 +29,7 @@ struct Profile {
 };
 
 struct Settings {
+    int                            cameraMs = 150;
     Profile                        defaults;
     std::map<std::string, Profile> worlds;
     int                            language = 0;
@@ -40,7 +41,7 @@ struct Settings {
         if (!id.empty() && !worlds.erase(id)) worlds.emplace(id, defaults);
     }
     void write(std::ostream& out) const {
-        out << "FAS1 " << language << '\n';
+        out << "FAS2 " << language << ' ' << cameraMs << '\n';
         auto row = [&](std::string const& id, Profile const& p) {
             out << std::quoted(id) << ' ' << p.mode << ' ' << p.walk << ' ' << p.sneak << ' ' << p.sprint << ' '
                 << p.full << '\n';
@@ -51,7 +52,9 @@ struct Settings {
     bool read(std::istream& in) {
         Settings    next;
         std::string tag, id;
-        if (!(in >> tag >> next.language) || tag != "FAS1" || next.language < 0 || next.language > 3) return false;
+        if (!(in >> tag >> next.language) || (tag != "FAS1" && tag != "FAS2") || next.language < 0 || next.language > 3)
+            return false;
+        if (tag == "FAS2" && (!(in >> next.cameraMs) || next.cameraMs < 0 || next.cameraMs > 300)) return false;
         bool first = true;
         while ((in >> std::ws).peek() != EOF) {
             Profile p;

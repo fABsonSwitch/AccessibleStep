@@ -1,4 +1,6 @@
-# fABs Accessible Step 0.1.0
+# fABs Accessible Step 0.1.1-beta.1
+
+The camera preview adds a render-time filter to the stable movement code. Unit tests passed at 30, 60, 120 and 240 FPS for a one-block rise, including resets on jumps, falls, large position changes and the zero setting. The preview has not been playtested. The live results below refer to 0.1.0.
 
 Windows x64 preview for Bedrock 1.26.60.05, LeviLamina client 26.60.14 and ModMenuBE 0.3.0.
 
@@ -39,10 +41,11 @@ The build used xmake 3.1.3, LLVM clang-cl 22.1.8, VS 2026 MSVC 14.52.37025, Wind
 .\Build.ps1
 cl.exe /nologo /EHsc /std:c++20 /utf-8 tests/StepTests.cpp /Fe:StepTests.exe
 .\StepTests.exe
-.\tests\InstallTests.ps1 -Zip '.\fABs Accessible Step 0.1.0.zip'
+.\tests\InstallTests.ps1 -Zip '.\fABs Accessible Step 0.1.1-beta.1.zip'
 ```
 
 Use Build.ps1 -Probe only for a short test in a disposable instance. That version writes client and host coordinates to motion.csv and host.csv in its mod directory. The release build omits these writes. The fixture test uses placeholder dependency files and checks file installation only. The lip package installs only the native mod folder. The Windows installer is available for manual setup.
+
 
 
 

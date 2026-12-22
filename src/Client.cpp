@@ -1,3 +1,4 @@
+#include "CameraRise.h"
 #include "ModMenuApi.h"
 #include "Step.h"
 #include "ll/api/Versions.h"
@@ -5,6 +6,7 @@
 #include "ll/api/event/client/ClientExitLevelEvent.h"
 #include "ll/api/event/world/ClientLevelTickEvent.h"
 #include "ll/api/event/world/ServerLevelTickEvent.h"
+#include "ll/api/memory/Hook.h"
 #include "ll/api/mod/NativeMod.h"
 #include "ll/api/mod/RegisterHelper.h"
 #include "ll/api/service/Bedrock.h"
@@ -12,15 +14,48 @@
 #include "mc/client/player/LocalPlayer.h"
 #include "mc/entity/components/MaxAutoStepComponent.h"
 #include "mc/entity/components/MoveInputComponent.h"
+#include "mc/entity/systems/VanillaOffsetSystem.h"
 #include "mc/legacy/ActorRuntimeID.h"
 #include <Windows.h>
+#include <atomic>
+#include <chrono>
 #include <fstream>
 #include <mutex>
 
 namespace step {
 using namespace ll::event;
-constexpr char name[] = "fABs Accessible Step";
+constexpr char                   name[] = "fABs Accessible Step";
+static std::atomic<Actor const*> cameraPlayer{};
+static std::atomic<int>          durationMs{};
+static std::atomic<uint64_t>     cameraEpoch{};
+
+LL_STATIC_HOOK(
+    StepView,
+    ll::memory::HookPriority::Normal,
+    &VanillaOffsetSystem::getCameraPosition,
+    Vec3,
+    Actor const& actor,
+    float        alpha
+) {
+    Vec3 pos = origin(actor, alpha);
+    if (&actor != cameraPlayer.load()) return pos;
+    thread_local CameraRise rise;
+    thread_local uint64_t   epoch      = 0;
+    auto                    generation = cameraEpoch.load();
+    if (epoch != generation) {
+        rise  = {};
+        epoch = generation;
+    }
+    auto now = std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count();
+    pos.y    = rise.sample(now, actor.getPosition().y, pos.y, actor.isOnGround(), durationMs.load());
+    return pos;
+}
+
 struct Client {
+    void setCamera(Actor const* actor) {
+        durationMs.store(prefs.cameraMs);
+        if (cameraPlayer.exchange(actor) != actor) ++cameraEpoch;
+    }
     ll::mod::NativeMod& mod = *ll::mod::NativeMod::current();
     static Client&      self() {
         static Client c;
@@ -71,6 +106,7 @@ struct Client {
     }
     void bindMenu();
     void release(LocalPlayer* p) {
+        setCamera(nullptr);
         if (p && player && p->getRuntimeID().rawID == *player) {
             auto& ctx = p->getEntityContext();
             if (auto s = ctx.tryGetComponent<MaxAutoStepComponent>()) s->mValue = height.restore(s->mValue);
@@ -107,6 +143,7 @@ struct Client {
         auto  s     = ctx.tryGetComponent<MaxAutoStepComponent>();
         auto  input = ctx.tryGetComponent<MoveInputComponent>();
         if (!s || !input) {
+            setCamera(nullptr);
             if (!warned) mod.getLogger().warn("Waiting for movement components.");
             warned = true;
             return;
@@ -128,6 +165,7 @@ struct Client {
             s->mValue    = height.apply(s->mValue, target);
             requested    = target;
         } else s->mValue = height.restore(s->mValue);
+        setCamera(requested && !sneak && prefs.cameraMs ? p : nullptr);
         flags.set(bit, jump.apply(flags.test(bit), cfg.mode == AutoJump));
 #ifdef STEP_PROBE
         static int n = 0;
@@ -167,6 +205,7 @@ struct Client {
 #endif
     }
     bool enable() {
+        StepView::hook();
         auto& bus = EventBus::getInstance();
         serverTick =
             bus.emplaceListener<ServerLevelTickEvent>([this](ServerLevelTickEvent& ev) { syncHost(ev.level()); });
@@ -184,6 +223,7 @@ struct Client {
         return true;
     }
     bool disable() {
+        StepView::unhook();
         auto& bus = EventBus::getInstance();
         bus.removeListener<ServerLevelTickEvent>(serverTick);
         bus.removeListener<ClientLevelTickEvent>(tick);

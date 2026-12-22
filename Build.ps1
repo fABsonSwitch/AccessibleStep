@@ -17,7 +17,8 @@ try {
     Get-ChildItem -LiteralPath $dest -File | ForEach-Object {
         "$((Get-FileHash -LiteralPath $_.FullName).Hash)  mods\$name\$($_.Name)"
     } | Set-Content "$stage/Checksums.txt" -Encoding ascii
-    $zip="$name 0.1.0.zip"
+    $zip="$name 0.1.1-beta.1.zip"
     Compress-Archive -Path "$stage/*" -DestinationPath $zip -Force
     Get-FileHash $zip | Format-List
 } finally {Pop-Location}
+

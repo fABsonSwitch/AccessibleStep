@@ -84,6 +84,34 @@ void Client::bindMenu() {
             },
             nullptr
         );
+    static constexpr char const* camera[] =
+        {"Camera smoothing (ms)", "Fluidità della visuale (ms)", "Сглаживание камеры (мс)", "镜头平滑（毫秒）"};
+    static constexpr char const* hint[] = {
+        "Try 150 for a gentler rise. Zero uses Bedrock’s camera.",
+        "Prova 150 per una salita graduale. Zero mantiene la visuale originale.",
+        "150 смягчает подъём. Ноль возвращает обычную камеру.",
+        "建议设为 150，设为 0 恢复原版镜头。"
+    };
+    menu->addInt(
+        name,
+        "camera",
+        camera[prefs.language],
+        hint[prefs.language],
+        0,
+        300,
+        [](void*) -> int64_t {
+            auto&           c = self();
+            std::lock_guard lock(c.guard);
+            return c.prefs.cameraMs;
+        },
+        [](void*, int64_t n) {
+            auto&           c = self();
+            std::lock_guard lock(c.guard);
+            c.prefs.cameraMs = int(std::clamp<int64_t>(n, 0, 300));
+            c.save();
+        },
+        nullptr
+    );
     menu->addHeader(name, t.heights);
     menu->addBool(
         name,

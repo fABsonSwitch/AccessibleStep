@@ -1,6 +1,6 @@
 format = 4
 id = "github.com/fABsonSwitch/AccessibleStep"
-version = "0.1.0"
+version = "0.1.1-beta.1"
 
 [info]
 name = "fABs Accessible Step"
@@ -20,3 +20,4 @@ preserve = ["mods/fABs Accessible Step/config/"]
 type = "zip"
 urls = ["https://github.com/fABsonSwitch/AccessibleStep/releases/download/v{{version}}/AccessibleStep-client-windows-x64.zip"]
 place = [{ src = "mods/fABs Accessible Step/", dest = "mods/fABs Accessible Step/" }]
+

@@ -1,8 +1,36 @@
 #include "../src/Step.h"
+#include "../src/CameraRise.h"
 #include <cassert>
 #include <iostream>
 using namespace step;
 int main() {
+    for (int fps : {30,60,120,240}) {
+        CameraRise camera;
+        assert(camera.sample(0,10,10,true,150)==10);
+        float prev=10;
+        for(int frame=1;frame<=fps;frame++){
+            double t=double(frame)/fps;
+            auto v=camera.sample(t,11,11,true,150);
+            assert(v>=prev && v<=11);
+            if(frame==1) assert(v<10.6f);
+            if(t>=.16) assert(v>10.95f);
+            prev=v;
+        }
+        assert(prev==11);
+        assert(camera.sample(1.01,12,12,false,150)==12);
+        assert(camera.sample(1.02,11,11,true,150)==11);
+        assert(camera.sample(1.03,12,12,true,0)==12);
+        assert(camera.sample(1.04,40,40,true,150)==40);
+    }
+    Settings old;
+    std::istringstream prior("FAS1 0\n\"\" 0 25 -1 25 0\n");
+    assert(old.read(prior) && old.cameraMs==150 && old.defaults.mode==Off);
+    old.cameraMs=230;
+    std::stringstream migrated;
+    old.write(migrated);
+    Settings loaded;
+    assert(loaded.read(migrated) && loaded.cameraMs==230);
+    std::cout << "PASS camera easing at 30/60/120/240 fps, jump and fall reset, vanilla setting, config migration\n";
     Settings s;
     auto&    p = s.defaults;
     assert(p.mode == Step && !p.full);
@@ -47,3 +75,4 @@ int main() {
     std::cout << "PASS defaults, 16 input combinations, modes, both ranges, profiles, persistence, invalid input and "
                  "restoration\n";
 }
+

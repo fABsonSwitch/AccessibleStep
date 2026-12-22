@@ -1,4 +1,8 @@
-# fABs Accessible Step
+# fABs Accessible Step · Camera preview
+
+**F8 → fABs Accessible Step → Config → Camera smoothing (ms)** controls how quickly the view follows an upward step. Start at **150 ms**. Try **200 ms** for a slower rise, or **0** for the original camera. This setting affects the local view only. The preview has passed timing tests and still needs an in-game check.
+
+Use **Rollback.cmd** before returning to 0.1.0 to restore the previous settings format. The download link below points to the stable release.
 
 Walk straight up a block without pressing jump. Step starts on. Sneaking keeps Bedrock’s normal step height so you can work along edges.
 
@@ -39,5 +43,6 @@ Close Minecraft and open **Rollback.cmd**. Select the same instance. It restores
 ### Credits
 
 Based on [Accessible Step 2.4.2+26.4](https://github.com/SecretOnline/accessible-step/tree/8d0105663c43588c0a00cf276c68b8ce0ed834ee) by secret_online and contributors. Bedrock port distributed under MPL 2.0. The matching source archive accompanies this build. [ModMenuBE](https://github.com/AFAlimru/ModMenuBE) API by AFAlimru, MIT. [LeviLamina mod template](https://github.com/LiteLDev/levilamina-mod-template/tree/82f3e2a1eab40c519eba0ed3427e8e779e6d99c3), CC0.
+
 
 
