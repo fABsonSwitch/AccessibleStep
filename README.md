@@ -4,10 +4,10 @@ Walk straight up a block without pressing jump. Step starts on. Sneaking keeps B
 
 ### Install
 
-With lip, run this from your client instance folder.
+Once the [LeviMC catalog](https://levimc.org/mods/) lists the mod, search for **fABs Accessible Step** in LeviLauncher or use the launcher command below.
 
 ```sh
-lip install github.com/fABsonSwitch/AccessibleStep
+LeviLauncher.exe mod install fABsonSwitch/AccessibleStep -i "Your instance"
 ```
 
 Or download [the Windows client ZIP](https://github.com/fABsonSwitch/AccessibleStep/releases/latest/download/AccessibleStep-client-windows-x64.zip).
@@ -39,4 +39,5 @@ Close Minecraft and open **Rollback.cmd**. Select the same instance. It restores
 ### Credits
 
 Based on [Accessible Step 2.4.2+26.4](https://github.com/SecretOnline/accessible-step/tree/8d0105663c43588c0a00cf276c68b8ce0ed834ee) by secret_online and contributors. Bedrock port distributed under MPL 2.0. The matching source archive accompanies this build. [ModMenuBE](https://github.com/AFAlimru/ModMenuBE) API by AFAlimru, MIT. [LeviLamina mod template](https://github.com/LiteLDev/levilamina-mod-template/tree/82f3e2a1eab40c519eba0ed3427e8e779e6d99c3), CC0.
+
 

@@ -11,7 +11,7 @@ The supplied Fabric JAR matched SHA-256 D514FAF8CA754DBE1077E199C4939E93A2CF7ADD
 | Client template | Passed | Isolated LeviLauncher instance loaded and enabled the baseline template. |
 | First build | Failed | The first build modified client stepping only. Samples 388–396 and 412–420 show a one-block rise followed by a return to the same edge. Camera shake reported. |
 | Integrated host | Passed on the sampled route | In the first 932 client ticks, 39 one-block grounded climbs matched the host position on all three axes at a four-tick trace offset. Both sides stayed grounded at the sampled tops. No grounded drops of 0.9 blocks or more occurred. See tests/LocalClimbs.csv in the source. |
-| World exit | Pending live verification | First build crashed inside the exit callback. The new callback drops state without reading the departing player. |
+| World exit | Passed on retest | First build crashed inside the exit callback. The new callback drops state without reading the departing player. The client logged a normal disconnect and shutdown on retest. |
 | Step on by default | Passed | Initial trace showed mode 1, base 0.5625, requested height 1.25 and auto-jump flag 0. |
 | Walk, sneak, sprint | Passed in isolation | All 16 combinations of sneak, sprint state, sprint input and forward input passed. Sneak follows the actual Bedrock baseline by default. |
 | Step, Off, Auto Jump | Partial | Height selection passed. Native auto-jump input may be overwritten by the game. Verify with vanilla Auto Jump both on and off. |
@@ -43,5 +43,6 @@ cl.exe /nologo /EHsc /std:c++20 /utf-8 tests/StepTests.cpp /Fe:StepTests.exe
 ```
 
 Use Build.ps1 -Probe only for a short test in a disposable instance. That version writes client and host coordinates to motion.csv and host.csv in its mod directory. The release build omits these writes. The fixture test uses placeholder dependency files and checks file installation only. The lip package installs only the native mod folder. The Windows installer is available for manual setup.
+
 
 
