@@ -1,0 +1,22 @@
+format = 4
+id = "github.com/fABsonSwitch/AccessibleStep"
+version = "0.1.0"
+
+[info]
+name = "fABs Accessible Step"
+description = "Walk up full blocks without jumping. Set separate heights for walking, sprinting and sneaking in ModMenuBE."
+tags = ["utility"]
+
+[[variants.""]]
+side = "client"
+platform = "win-x64"
+preserve = ["mods/fABs Accessible Step/config/"]
+
+[variants."".deps]
+"github.com/LiteLDev/LeviLamina" = "26.60.14"
+"github.com/AFAlimru/ModMenuBE" = "0.3.0"
+
+[[variants."".assets]]
+type = "zip"
+urls = ["https://github.com/fABsonSwitch/AccessibleStep/releases/download/v{{version}}/AccessibleStep-client-windows-x64.zip"]
+place = [{ src = "mods/fABs Accessible Step/", dest = "mods/fABs Accessible Step/" }]

@@ -1,0 +1,12 @@
+{
+  "name": "fABs Accessible Step",
+  "entry": "${modFile}",
+  "version": "0.1.0",
+  "type": "native",
+  "platform": "client",
+  "description": "Walk up blocks without jumping. Adjust your stride for walking, sneaking and sprinting.",
+  "modmenu": {
+    "name": "fABs Accessible Step",
+    "license": "MPL-2.0"
+  }
+}
